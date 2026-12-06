@@ -1,0 +1,69 @@
+{
+  "name": "api-drift",
+  "version": "0.1.0",
+  "description": "Zero-dependency API Drift Detector for Backend & Frontend teams — captures API response schemas, detects breaking field removals and type changes, and generates interactive HTML & CI-ready JSON reports.",
+  "keywords": [
+    "api-drift",
+    "schema-drift",
+    "contract-testing",
+    "breaking-changes",
+    "api-testing",
+    "json-schema",
+    "devtools",
+    "ci-cd",
+    "openapi",
+    "typescript",
+    "html-report"
+  ],
+  "license": "MIT",
+  "author": "rezasalehidev <rezasalehidev@gmail.com>",
+  "homepage": "https://github.com/rezasalehidev/api-drift#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rezasalehidev/api-drift.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rezasalehidev/api-drift/issues"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "api-drift": "./dist/cli.cjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "screenshots": "node scripts/capture-screenshots.mjs",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "pnpm run clean && pnpm run typecheck && pnpm run test && pnpm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
