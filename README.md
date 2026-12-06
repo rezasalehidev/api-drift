@@ -1,12 +1,12 @@
 <div align="center">
 
-# api-drift
+# api-drift-detector
 
 **Zero-dependency API Drift Detector for Backend & Frontend Teams**
 
 Capture API Response Schemas · Detect Field Removals & Type Changes · Catch Breaking Changes in CI/CD · Generate Interactive HTML & JSON Reports
 
-[![npm version](https://img.shields.io/badge/npm-api--drift-6366f1?style=flat-square)](https://www.npmjs.com/package/api-drift)
+[![npm version](https://img.shields.io/badge/npm-api--drift--detector-6366f1?style=flat-square)](https://www.npmjs.com/package/api-drift-detector)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-10b981?style=flat-square)](#-features)
 [![Node.js](https://img.shields.io/badge/Node.js-18.18%2B-0f172a?style=flat-square)](https://nodejs.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate?style=flat-square)](./LICENSE)
@@ -55,9 +55,9 @@ Tomorrow someone removes `email` or quietly changes `id` from `number` (`10`) to
 ## Installation
 
 ```bash
-npm install -D api-drift
+npm install -D api-drift-detector
 # or run directly with npx
-npx api-drift --help
+npx api-drift-detector --help
 ```
 
 ---
@@ -67,23 +67,23 @@ npx api-drift --help
 ### 1. Initialize Config & Capture Baseline Snapshot
 
 ```bash
-npx api-drift init
+npx api-drift-detector init
 # Edit api-drift.config.json with your service endpoints
-npx api-drift snapshot
+npx api-drift-detector snapshot
 ```
 
 ### 2. Detect Drift & Generate HTML + JSON Reports
 
 ```bash
-npx api-drift check --html drift-report.html --json drift-report.json
+npx api-drift-detector check --html drift-report.html --json drift-report.json
 ```
 
-If any **breaking** change is found (`email` removed, `id` changed type, HTTP `200` became `500`), `api-drift check` exits with **code `1`** so GitHub Actions / GitLab CI blocks the deploy automatically!
+If any **breaking** change is found (`email` removed, `id` changed type, HTTP `200` became `500`), `api-drift-detector check` exits with **code `1`** so GitHub Actions / GitLab CI blocks the deploy automatically!
 
 ### 3. Instant Two-File Payload Diff
 
 ```bash
-npx api-drift diff before.json after.json --html diff-report.html
+npx api-drift-detector diff before.json after.json --html diff-report.html
 ```
 
 ---
@@ -91,7 +91,7 @@ npx api-drift diff before.json after.json --html diff-report.html
 ## Programmatic Usage (Vitest / Jest / Node Scripts)
 
 ```typescript
-import { comparePayloads, renderHtmlReport, formatJsonReport } from 'api-drift';
+import { comparePayloads, renderHtmlReport, formatJsonReport } from 'api-drift-detector';
 
 const baseline = { id: 10, name: 'Reza', email: 'reza@example.com' };
 const current = { id: '10', name: 'Reza' };

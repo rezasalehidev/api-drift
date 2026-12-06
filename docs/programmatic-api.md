@@ -6,7 +6,7 @@ Import `api-drift` inside Vitest, Jest, Playwright API suites, or custom deploym
 
 ```typescript
 import { expect, it } from 'vitest';
-import { comparePayloads } from 'api-drift';
+import { comparePayloads } from 'api-drift-detector';
 
 it('does not break GET /api/users/me response contract', async () => {
   const baseline = { id: 10, name: 'Reza', email: 'reza@example.com' };
@@ -26,7 +26,7 @@ it('does not break GET /api/users/me response contract', async () => {
 When an API returns optional fields on some records, merge multiple samples so `api-drift` knows which fields are optional vs strictly required:
 
 ```typescript
-import { inferSchema, mergeSchemas, diffSchemas } from 'api-drift';
+import { inferSchema, mergeSchemas, diffSchemas } from 'api-drift-detector';
 
 const baseline = mergeSchemas([
   inferSchema({ id: 1, name: 'Reza', avatar: 'https://cdn.example.com/1.png' }),
@@ -41,7 +41,7 @@ const issues = diffSchemas(baseline, current);
 ## 3. Running Live Endpoint Checks Programmatically
 
 ```typescript
-import { captureSnapshot, checkDrift, writeHtmlReport } from 'api-drift';
+import { captureSnapshot, checkDrift, writeHtmlReport } from 'api-drift-detector';
 
 const config = {
   baseUrl: 'https://api.example.com',

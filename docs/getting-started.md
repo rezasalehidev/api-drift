@@ -5,12 +5,12 @@
 ## 1. Install
 
 ```bash
-npm install -D api-drift
+npm install -D api-drift-detector
 ```
 
 ## 2. Create `api-drift.config.json`
 
-Run `npx api-drift init` or create `api-drift.config.json` manually:
+Run `npx api-drift-detector init` or create `api-drift.config.json` manually:
 
 ```json
 {
@@ -46,8 +46,8 @@ Any `${ENV_VAR}` placeholder inside `headers` is interpolated from `process.env`
 
 ```bash
 # Save today's contracts into api-drift.snapshot.json (commit this to Git!)
-npx api-drift snapshot
+npx api-drift-detector snapshot
 
 # Later in PRs or pre-deploy: compare staging/local API against baseline
-npx api-drift check --html drift-report.html --json drift-report.json
+npx api-drift-detector check --html drift-report.html --json drift-report.json
 ```

@@ -1,8 +1,9 @@
 {
-  "name": "api-drift",
+  "name": "api-drift-detector",
   "version": "0.1.0",
   "description": "Zero-dependency API Drift Detector for Backend & Frontend teams — captures API response schemas, detects breaking field removals and type changes, and generates interactive HTML & CI-ready JSON reports.",
   "keywords": [
+    "api-drift-detector",
     "api-drift",
     "schema-drift",
     "contract-testing",
@@ -35,7 +36,7 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "api-drift": "./dist/cli.cjs"
+    "api-drift-detector": "dist/cli.cjs"
   },
   "exports": {
     ".": {

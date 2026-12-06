@@ -11,7 +11,7 @@ The generated `.html` file has zero external assets and works directly offline i
 - Optional dark mode:
 
 ```typescript
-import { writeHtmlReport } from 'api-drift';
+import { writeHtmlReport } from 'api-drift-detector';
 
 writeHtmlReport(report, 'reports/api-drift.html', {
   title: 'Billing Service Contract Check',

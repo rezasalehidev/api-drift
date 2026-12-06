@@ -203,9 +203,9 @@ const cliShowcaseHtml = `<!doctype html>
         <span class="dot" style="background:#ef4444"></span>
         <span class="dot" style="background:#f59e0b"></span>
         <span class="dot" style="background:#10b981"></span>
-        <span style="margin-left:6px">Terminal — npx api-drift check</span>
+        <span style="margin-left:6px">Terminal — npx api-drift-detector check</span>
       </div>
-      <pre><span class="cmd">$ npx api-drift check --html drift.html --json drift.json</span>
+      <pre><span class="cmd">$ npx api-drift-detector check --html drift.html --json drift.json</span>
 
 <span style="font-weight:700">api-drift — Schema Drift Report</span>
 <span class="dim">=================================</span>
@@ -230,7 +230,7 @@ Summary: 3 endpoints | <span class="err">3 breaking</span> | <span class="warn">
       <div class="card-bar">
         <span style="color:#a5b4fc">Programmatic Guard (Vitest / CI)</span>
       </div>
-      <pre><span class="kw">import</span> { comparePayloads } <span class="kw">from</span> <span class="str">'api-drift'</span>;
+      <pre><span class="kw">import</span> { comparePayloads } <span class="kw">from</span> <span class="str">'api-drift-detector'</span>;
 
 <span class="kw">const</span> before = {
   id: 10,

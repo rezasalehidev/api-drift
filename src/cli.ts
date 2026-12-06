@@ -54,19 +54,19 @@ function parseCliArgs(argv: ReadonlyArray<string>): ParsedCliArgs {
 }
 
 function printHelp(): void {
-  process.stdout.write(`api-drift v${PACKAGE_VERSION} — API Schema Drift Detector
+  process.stdout.write(`api-drift-detector v${PACKAGE_VERSION} — API Schema Drift Detector
 
 Usage:
-  api-drift init [--config <path>]
+  api-drift-detector init [--config <path>]
       Create a starter api-drift.config.json file.
 
-  api-drift snapshot [--config <path>] [--out <snapshot.json>]
+  api-drift-detector snapshot [--config <path>] [--out <snapshot.json>]
       Fetch all configured endpoints and save baseline response schemas.
 
-  api-drift check [--config <path>] [--snapshot <file>] [--json <out.json>] [--html <out.html>] [--fail-on-warning]
+  api-drift-detector check [--config <path>] [--snapshot <file>] [--json <out.json>] [--html <out.html>] [--fail-on-warning]
       Check live endpoints against the baseline snapshot and exit 1 on breaking drift.
 
-  api-drift diff <baseline.json> <current.json> [--name <endpoint>] [--json <out.json>] [--html <out.html>] [--fail-on-warning]
+  api-drift-detector diff <baseline.json> <current.json> [--name <endpoint>] [--json <out.json>] [--html <out.html>] [--fail-on-warning]
       Compare two local JSON payloads offline and generate drift reports.
 `);
 }
@@ -144,7 +144,7 @@ async function runCli(): Promise<void> {
   if (parsed.command === 'diff') {
     const [baseFile, currFile] = parsed.positionals;
     if (!baseFile || !currFile) {
-      throw new Error('Usage: api-drift diff <baseline.json> <current.json>');
+      throw new Error('Usage: api-drift-detector diff <baseline.json> <current.json>');
     }
     const baseData = readJsonFile<unknown>(baseFile);
     const currData = readJsonFile<unknown>(currFile);
@@ -185,11 +185,11 @@ async function runCli(): Promise<void> {
     return;
   }
 
-  throw new Error(`Unknown command "${parsed.command}". Run "api-drift --help" for usage.`);
+  throw new Error(`Unknown command "${parsed.command}". Run "api-drift-detector --help" for usage.`);
 }
 
 runCli().catch((err: unknown) => {
   const message = err instanceof Error ? err.message : String(err);
-  process.stderr.write(`api-drift error: ${message}\n`);
+  process.stderr.write(`api-drift-detector error: ${message}\n`);
   process.exitCode = 1;
 });
